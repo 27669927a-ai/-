@@ -1,0 +1,370 @@
+{% extends "base_layout.html" %}
+{% block title %}관리자 환경설정 — TPK{% endblock %}
+
+{% block extra_css %}
+.page-heading { font-size:1.3rem; font-weight:900; color:#1a2e5a; margin-bottom:4px; }
+.page-sub     { font-size:.78rem; color:#8892a4; margin-bottom:24px; }
+
+/* 탭 숨김 */
+.tab-wrap, .tab-btn { display:none !important; }
+.tab-pane { display:block !important; }
+
+/* 카드 */
+.settings-card {
+    background:#fff; border-radius:14px; padding:24px 26px;
+    box-shadow:0 1px 8px rgba(0,40,120,.06);
+    border:1px solid #eaeef5; margin-bottom:20px;
+}
+.settings-card-title {
+    font-size:.85rem; font-weight:800; color:#1a2e5a;
+    margin-bottom:18px; padding-bottom:12px;
+    border-bottom:2px solid #f0f4ff;
+    display:flex; align-items:center; gap:8px;
+}
+.t-badge {
+    width:28px; height:28px; border-radius:7px;
+    background:linear-gradient(135deg,#1a2e5a,#2e5baa);
+    display:inline-flex; align-items:center; justify-content:center;
+    color:#fff; font-size:.75rem; font-weight:800; flex-shrink:0;
+}
+
+/* 메뉴 라벨 행 */
+.label-row {
+    display:flex; align-items:center; gap:10px;
+    padding:10px 0; border-bottom:1px solid #f0f4f8; flex-wrap:wrap;
+}
+.label-row:last-child { border-bottom:none; }
+.label-key {
+    min-width:160px; font-size:.8rem; font-weight:700; color:#5a6b80;
+}
+.label-current {
+    flex:1; min-width:160px;
+    border:1.5px solid #e8ecf5; border-radius:8px;
+    padding:7px 12px; font-size:.84rem; outline:none;
+}
+.label-current:focus { border-color:#4d9fff; box-shadow:0 0 0 2px #4d9fff18; }
+
+/* 항목 카드 */
+.item-card {
+    border:1.5px solid #e8ecf5; border-radius:10px;
+    padding:14px 18px; margin-bottom:12px; background:#fafbff;
+    display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+}
+.item-name-input {
+    flex:1; min-width:160px;
+    border:1.5px solid #e8ecf5; border-radius:8px;
+    padding:7px 12px; font-size:.85rem; font-weight:700; outline:none;
+}
+.item-name-input:focus { border-color:#4d9fff; }
+.item-template-badge {
+    font-size:.7rem; color:#8892a4;
+    background:#f0f2f8; padding:3px 8px; border-radius:5px;
+    font-family:'Consolas',monospace !important;
+}
+
+/* 버튼 */
+.btn-save {
+    background:linear-gradient(135deg,#1a2e5a,#2e5baa); color:#fff;
+    border:none; border-radius:8px; padding:8px 18px;
+    font-size:.82rem; font-weight:700; cursor:pointer; transition:.15s;
+}
+.btn-save:hover { opacity:.88; }
+.btn-del {
+    background:#fff0f0; border:1.5px solid #ffd0d0;
+    border-radius:7px; padding:7px 14px;
+    font-size:.78rem; font-weight:700; color:#e74a3b; cursor:pointer;
+}
+.btn-del:hover { background:#ffe0e0; }
+.btn-hide {
+    background:#fff8e8; border:1.5px solid #ffe0a0;
+    border-radius:7px; padding:7px 14px;
+    font-size:.78rem; font-weight:700; color:#b8860b; cursor:pointer;
+}
+.btn-hide:hover { background:#fff0c0; }
+
+/* 추가 섹션 */
+.add-section {
+    background:#f8f9fc; border:1.5px dashed #d0d8f0;
+    border-radius:10px; padding:18px 20px; margin-top:8px;
+}
+.add-section-title { font-size:.8rem; font-weight:800; color:#1a2e5a; margin-bottom:14px; }
+.add-input {
+    border:1.5px solid #e8ecf5; border-radius:8px;
+    padding:8px 12px; font-size:.85rem; width:100%; outline:none;
+}
+.add-input:focus { border-color:#4d9fff; }
+.form-label-sm { font-size:.75rem; font-weight:700; color:#5a6b80; display:block; margin-bottom:4px; }
+
+/* 경로 설정 */
+.line-paths-wrap { border:1px solid #e8ecf5; border-radius:10px; overflow:hidden; }
+.line-paths-header {
+    background:#f8f9fc; padding:9px 14px;
+    font-size:.73rem; font-weight:700; color:#5a6b80;
+    border-bottom:1px solid #e8ecf5;
+    display:grid; grid-template-columns:65px 1fr 110px; gap:8px;
+}
+.line-path-row {
+    display:grid; grid-template-columns:65px 1fr 110px;
+    gap:8px; align-items:center; padding:9px 14px;
+    border-bottom:1px solid #f0f4f8;
+}
+.line-path-row:last-child { border-bottom:none; }
+.line-badge {
+    display:inline-flex; align-items:center; justify-content:center;
+    width:58px; height:24px; border-radius:6px;
+    font-size:.72rem; font-weight:800;
+}
+.l1{background:#e8f0ff;color:#2e5baa;}
+.l2{background:#e8fff4;color:#27ae60;}
+.l3{background:#fff8e8;color:#d4a400;}
+.l4{background:#ffe8e8;color:#e74a3b;}
+.line-path-input {
+    border:1px solid #e8ecf5; border-radius:7px;
+    padding:6px 10px; font-size:.8rem;
+    font-family:'Consolas',monospace !important; width:100%; outline:none;
+}
+.line-path-input:focus { border-color:#4d9fff; }
+.btn-browse {
+    background:#f0f4ff; border:1px solid #c8d4f0;
+    border-radius:6px; padding:6px 10px;
+    font-size:.75rem; font-weight:700; color:#2e5baa;
+    cursor:pointer; width:100%; transition:.15s;
+}
+.btn-browse:hover { background:#dce8ff; }
+
+/* 안내 박스 */
+.info-box {
+    background:#f8f9fc; border-radius:8px;
+    padding:10px 14px; font-size:.73rem; color:#8892a4;
+    margin-bottom:16px;
+}
+.success-box {
+    background:#f0faf4; border-radius:8px;
+    padding:10px 14px; font-size:.75rem; color:#27ae60;
+    font-weight:600; margin-top:14px;
+}
+{% endblock %}
+
+{% block content %}
+
+{% set tab_titles = {'additem': '항목 추가', 'path': '저장 경로 설정', 'labels': '메뉴 이름 수정'} %}
+<div class="page-heading">{{ tab_titles.get(tab, '관리자 환경설정') }}</div>
+
+{# ───── 항목 추가 ───── #}
+{% if tab == 'additem' %}
+
+    <div class="settings-card">
+        <div class="settings-card-title"><span class="t-badge">A</span> 현장 데이터 입력 — 항목 추가</div>
+        <form method="POST">
+            <input type="hidden" name="action" value="add_menu">
+            <input type="hidden" name="category" value="log">
+            <div class="row">
+                <div class="col-md-5 mb-2">
+                    <label class="form-label-sm">항목 이름</label>
+                    <input type="text" name="title" class="add-input" placeholder="예: 도공라인 운전상태 체크시트" required>
+                </div>
+                <div class="col-md-5 mb-2">
+                    <label class="form-label-sm">HTML 파일명</label>
+                    <input type="text" name="template_file" class="add-input" value="coating.html">
+                </div>
+                <div class="col-md-2 mb-2 d-flex align-items-end">
+                    <button type="submit" class="btn-save w-100" style="margin-top:0;">추가</button>
+                </div>
+            </div>
+        </form>
+        {% if logs %}
+        <div style="margin-top:20px; border-top:1px solid #f0f4f8; padding-top:16px;">
+            <div class="form-label-sm" style="margin-bottom:10px;">등록된 항목</div>
+            {% for log in logs %}
+            <div class="item-card">
+                <form method="POST" style="display:contents;">
+                    <input type="hidden" name="action" value="rename_menu">
+                    <input type="hidden" name="item_id" value="{{ log.id }}">
+                    <input type="text" name="new_title" value="{{ log.title }}" class="item-name-input">
+                    <span class="item-template-badge">{{ log.template_file }}</span>
+                    <button type="submit" class="btn-save" style="margin-top:0; padding:7px 16px; font-size:.78rem;">저장</button>
+                </form>
+                <form method="POST" onsubmit="return confirm('삭제하시겠습니까?');" style="margin:0;">
+                    <input type="hidden" name="action" value="delete_menu">
+                    <input type="hidden" name="item_id" value="{{ log.id }}">
+                    <button type="submit" class="btn-del">삭제</button>
+                </form>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="settings-card">
+        <div class="settings-card-title"><span class="t-badge">B</span> 데이터 분석 및 관리 — 항목 추가</div>
+        <form method="POST">
+            <input type="hidden" name="action" value="add_menu">
+            <input type="hidden" name="category" value="sheet">
+            <div class="row">
+                <div class="col-md-5 mb-2">
+                    <label class="form-label-sm">항목 이름</label>
+                    <input type="text" name="title" class="add-input" placeholder="예: 월별 생산 현황" required>
+                </div>
+                <div class="col-md-5 mb-2">
+                    <label class="form-label-sm">HTML 파일명</label>
+                    <input type="text" name="template_file" class="add-input" placeholder="예: report.html">
+                </div>
+                <div class="col-md-2 mb-2 d-flex align-items-end">
+                    <button type="submit" class="btn-save w-100" style="margin-top:0;">추가</button>
+                </div>
+            </div>
+        </form>
+        {% if sheets %}
+        <div style="margin-top:20px; border-top:1px solid #f0f4f8; padding-top:16px;">
+            <div class="form-label-sm" style="margin-bottom:10px;">등록된 항목</div>
+            {% for sheet in sheets %}
+            <div class="item-card">
+                <form method="POST" style="display:contents;">
+                    <input type="hidden" name="action" value="rename_menu">
+                    <input type="hidden" name="item_id" value="{{ sheet.id }}">
+                    <input type="text" name="new_title" value="{{ sheet.title }}" class="item-name-input">
+                    <span class="item-template-badge">{{ sheet.template_file }}</span>
+                    <button type="submit" class="btn-save" style="margin-top:0; padding:7px 16px; font-size:.78rem;">저장</button>
+                </form>
+                <form method="POST" onsubmit="return confirm('삭제하시겠습니까?');" style="margin:0;">
+                    <input type="hidden" name="action" value="delete_menu">
+                    <input type="hidden" name="item_id" value="{{ sheet.id }}">
+                    <button type="submit" class="btn-del">삭제</button>
+                </form>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+
+{# ───── 저장 경로 설정 ───── #}
+{% elif tab == 'path' %}
+
+    <div class="settings-card">
+        <div class="settings-card-title"><span class="t-badge">C</span> 일지별 라인별 PDF 저장 경로</div>
+        <div class="info-box">각 일지별로 TPK 라인(1~4)의 PDF 저장 폴더 경로를 설정합니다.</div>
+        {% for log in logs %}
+        <div style="margin-bottom:24px;">
+            <div style="font-size:.88rem; font-weight:800; color:#1a2e5a; margin-bottom:10px;">
+                {{ log.title }} <span class="item-template-badge">{{ log.template_file }}</span>
+            </div>
+            <form method="POST">
+                <input type="hidden" name="action" value="save_line_paths">
+                <input type="hidden" name="item_id" value="{{ log.id }}">
+                <div class="line-paths-wrap">
+                    <div class="line-paths-header">
+                        <span>라인</span><span>PDF 저장 폴더 경로</span><span>폴더 선택</span>
+                    </div>
+                    {% for ln in [1,2,3,4] %}
+                    <div class="line-path-row">
+                        <span class="line-badge l{{ ln }}">TPK-{{ ln }}</span>
+                        <input type="text" name="path_line_{{ log.id }}_{{ ln }}"
+                            id="path_{{ log.id }}_{{ ln }}" class="line-path-input"
+                            value="{{ paths.get(log.id|string, {}).get(ln|string, '') }}"
+                            placeholder="예: C:\TPK\TPK-{{ ln }}">
+                        <button type="button" class="btn-browse"
+                            onclick="browseFolder('path_{{ log.id }}_{{ ln }}')">폴더 선택</button>
+                    </div>
+                    {% endfor %}
+                </div>
+                <button type="submit" class="btn-save" style="margin-top:12px;">경로 저장</button>
+            </form>
+        </div>
+        {% else %}
+        <div style="text-align:center; color:#aaa; padding:32px; font-size:.85rem;">
+            등록된 일지가 없습니다. 먼저 항목을 추가하세요.
+        </div>
+        {% endfor %}
+    </div>
+
+{# ───── 메뉴 이름 수정 ───── #}
+{% elif tab == 'labels' %}
+
+    <div class="settings-card">
+        <div class="settings-card-title"><span class="t-badge">D</span> 사이드바 메뉴 이름 수정</div>
+        <div class="info-box">이름을 비우고 저장하면 해당 메뉴가 숨겨집니다.</div>
+        {% set label_map = [
+            ('data_input',     '현장 데이터 입력'),
+            ('data_manage',    '데이터 분석 및 관리'),
+            ('admin_settings', '관리자 환경설정'),
+            ('qr_code',        '공정별 QR코드'),
+            ('history',        '이력 조회'),
+            ('logout',         '로그아웃')
+        ] %}
+        {% for key, default in label_map %}
+        <div class="label-row">
+            <form method="POST" style="display:flex; gap:8px; flex:1; align-items:center; flex-wrap:wrap;">
+                <input type="hidden" name="action" value="rename_menu_label">
+                <input type="hidden" name="label_key" value="{{ key }}">
+                <input type="text" name="new_label" class="label-current"
+                    value="{{ ml[key] if ml and ml[key] else default }}"
+                    placeholder="{{ default }}">
+                <button type="submit" class="btn-save" style="padding:7px 16px; font-size:.78rem; margin-top:0;">저장</button>
+            </form>
+            <form method="POST" onsubmit="return confirm('숨기시겠습니까?');" style="margin:0;">
+                <input type="hidden" name="action" value="rename_menu_label">
+                <input type="hidden" name="label_key" value="{{ key }}">
+                <input type="hidden" name="new_label" value="">
+                <button type="submit" class="btn-hide">숨기기</button>
+            </form>
+        </div>
+        {% endfor %}
+        <div class="success-box">숨긴 메뉴를 복원하려면 이름 입력 후 저장하세요.</div>
+    </div>
+
+{% endif %}
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+/* 탭 전환 */
+function switchTab(tabId, btn) {
+    document.querySelectorAll('.tab-pane').forEach(function(p) { p.classList.remove('active'); });
+    document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+    localStorage.setItem('tpk-admin-tab', tabId);
+}
+
+/* 마지막 탭 복원 */
+(function() {
+    var last = localStorage.getItem('tpk-admin-tab');
+    if (last && document.getElementById(last)) {
+        var tabs = ['tab-additem','tab-path','tab-labels'];
+        var idx  = tabs.indexOf(last);
+        if (idx >= 0) switchTab(last, document.querySelectorAll('.tab-btn')[idx]);
+    }
+})();
+
+/* 폴더 선택 */
+function browseFolder(inputId) {
+    fetch('/api/browse_folder').then(function(r) { return r.json(); }).then(function(d) {
+        if (d.path) document.getElementById(inputId).value = d.path;
+    });
+}
+
+/* 해시 앵커 → 해당 탭 자동 활성화 */
+window.addEventListener('load', function() {
+    var hash = window.location.hash.replace('#','');
+    if (!hash) return;
+    var tabMap = {
+        'add-log':    'tab-additem',
+        'tab-path':   'tab-path',
+        'paths':      'tab-path',
+        'labels':     'tab-labels',
+    };
+    var tabId = tabMap[hash] || 'tab-additem';
+    var tabs  = ['tab-additem','tab-path','tab-labels'];
+    var idx   = tabs.indexOf(tabId);
+    if (idx >= 0) switchTab(tabId, document.querySelectorAll('.tab-btn')[idx]);
+    var el = document.getElementById(hash);
+    if (el) setTimeout(function() {
+        el.scrollIntoView({ behavior:'smooth', block:'start' });
+        el.style.transition = 'box-shadow .3s';
+        el.style.boxShadow = '0 0 0 3px #4d9fff55';
+        setTimeout(function() { el.style.boxShadow=''; }, 2000);
+    }, 200);
+});
+</script>
+{% endblock %}

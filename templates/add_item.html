@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card p-4 shadow-sm border-0">
+            <h3 class="fw-bold mb-4 text-center">메뉴 항목 추가</h3>
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="fw-bold small mb-1">카테고리 선택</label>
+                    <select name="category" class="form-select">
+                        <option value="log">현장 작업 일지 (Blue)</option>
+                        <option value="sheet">공정 관리 시트 (Green)</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="fw-bold small mb-1">항목 이름</label>
+                    <input type="text" name="title" class="form-control" placeholder="예: 스플라이싱 일지" required>
+                </div>
+                <div class="mb-3">
+                    <label class="fw-bold small mb-1">설명</label>
+                    <input type="text" name="description" class="form-control" placeholder="간략한 설명">
+                </div>
+                <div class="mb-3">
+                    <label class="fw-bold small mb-1">연결 URL</label>
+                    <input type="text" name="url" class="form-control" placeholder="예: /coating" required>
+                </div>
+                <div class="mb-3">
+                    <label class="fw-bold small mb-1">아이콘 (FontAwesome 클래스명)</label>
+                    <input type="text" name="icon" class="form-control" value="fa-file-lines">
+                </div>
+                <div class="mb-4">
+                    <label class="fw-bold text-danger small mb-1">관리자 비밀번호</label>
+                    <input type="password" name="password" class="form-control" required>
+                </div>
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary flex-grow-1 py-3 fw-bold">추가</button>
+                    <a href="/" class="btn btn-outline-secondary py-3 px-4">취소</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TPK 시스템 로그인</title>
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            font-family: 'Noto Serif KR', serif;
+            background: linear-gradient(135deg, #003280 0%, #0046AD 50%, #1a6fd4 100%);
+            min-height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .login-card {
+            background: #fff;
+            border-radius: 18px;
+            padding: 48px 40px;
+            width: 380px;
+            box-shadow: 0 20px 60px rgba(0,0,0,.25);
+        }
+        .logo-area {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        .logo-icon {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+        }
+        .logo-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #003280;
+            letter-spacing: 1px;
+        }
+        .logo-sub {
+            font-size: 0.78rem;
+            color: #888;
+            margin-top: 4px;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #5a6b80;
+            margin-bottom: 6px;
+        }
+        .form-group input {
+            width: 100%;
+            border: 1.5px solid #d8dfe9;
+            border-radius: 9px;
+            padding: 12px 14px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            outline: none;
+            transition: border-color .2s;
+        }
+        .form-group input:focus {
+            border-color: #0046AD;
+            box-shadow: 0 0 0 3px rgba(0,70,173,.1);
+        }
+        .btn-login {
+            width: 100%;
+            background: linear-gradient(135deg, #003280, #0046AD);
+            color: #fff;
+            border: none;
+            border-radius: 9px;
+            padding: 13px;
+            font-size: 1rem;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: .2s;
+        }
+        .btn-login:hover { opacity: .9; transform: translateY(-1px); }
+        .error-msg {
+            background: #fff2f2;
+            border: 1px solid #f5c6cb;
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 0.82rem;
+            color: #c0392b;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        .footer-txt {
+            text-align: center;
+            font-size: 0.72rem;
+            color: #bbb;
+            margin-top: 24px;
+        }
+    </style>
+
+</head>
+<body>
+    <div class="login-card">
+        <div class="logo-area">
+            <div class="logo-icon">🏭</div>
+            <div class="logo-title">TPK SMART SYSTEM</div>
+            <div class="logo-sub">도공라인 운전 관리 시스템</div>
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            {% for msg in messages %}
+              <div class="error-msg">⚠ {{ msg }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+            <input type="hidden" name="next" value="{{ next }}">
+            <div class="form-group">
+                <label>아이디</label>
+                <input type="text" name="username" placeholder="아이디를 입력하세요" autofocus autocomplete="username">
+            </div>
+            <div class="form-group">
+                <label>비밀번호</label>
+                <input type="password" name="password" placeholder="비밀번호를 입력하세요" autocomplete="current-password">
+            </div>
+            <button type="submit" class="btn-login">로그인</button>
+        </form>
+
+        <div class="footer-txt">TPK ASAHI KASEI 2026 &copy;</div>
+    </div>
+</body>
+</html>

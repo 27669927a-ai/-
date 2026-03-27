@@ -1,0 +1,633 @@
+{
+  "line": "1",
+  "shift": "1",
+  "writer": "이경빈",
+  "date": "2026-03-25",
+  "lot_no": "a111",
+  "item_name": "M2213K",
+  "saved_at": "2026-03-25 20:00:52",
+  "rows": [
+    {
+      "proc": "권출",
+      "item": "축 회전상태",
+      "status": "권출부 축 회전 시 이음,진동은 없는가",
+      "type": "okng",
+      "value": "ok"
+    },
+    {
+      "proc": "권출",
+      "item": "패스라인",
+      "status": "패스라인 연결상태는 이상 없는가",
+      "type": "okng",
+      "value": "ok"
+    },
+    {
+      "proc": "권출",
+      "item": "롤 회전상태",
+      "status": "각 롤의 회전상태는 정상이며, 회전 시 이음/진동은 없는가",
+      "type": "okng",
+      "value": "ok"
+    },
+    {
+      "proc": "권출",
+      "item": "MR 리프트",
+      "status": "MR리프트의 쿠션 재질의 마모/이물발생은 없는가",
+      "type": "okng",
+      "value": "ok"
+    },
+    {
+      "proc": "권출",
+      "item": "에어발란스",
+      "status": "공급압력 밸브가 열려있으며, 압력이 0.6Mpa이상일 것",
+      "type": "input",
+      "value": [
+        {
+          "id": "v5-mpa",
+          "type": "text",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "proc": "코로나 처리",
+      "item": "막상태",
+      "status": "주행중인 막에 주름, 펄럭임은 없는가",
+      "type": "okng",
+      "value": ""
+    },
+    {
+      "proc": "코로나 처리",
+      "item": "패스라인",
+      "status": "패스라인 연결상태는 이상 없는가",
+      "type": "okng",
+      "value": ""
+    },
+    {
+      "proc": "코로나 처리",
+      "item": "롤 회전상태",
+      "status": "처리롤 및 각 롤의 회전상태 정상 및 이음/진동 확인",
+      "type": "okng",
+      "value": ""
+    },
+    {
+      "proc": "코로나 처리",
+      "item": "방전 상태",
+      "status": "국소적인 방전 이상은 없는가",
+      "type": "okng",
+      "value": ""
+    },
+    {
+      "proc": "코로나 처리",
+      "item": "출력 감시",
+      "status": "본체 장치 확인(설정/출력치 이상유무) *지시서 참조",
+      "type": "input",
+      "value": [
+        {
+          "id": "",
+          "type": "text",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "proc": "코로나 처리",
+      "item": "PDM 기능",
+      "status": "PDM 램프는 점등하고 있지 않은가",
+      "type": "okng",
+      "value": ""
+    },
+    {
+      "proc": "코로나 처리",
+      "item": "배기팬",
+      "status": "배기팬 운전 확인 및 굉음/진동/발열 확인",
+      "type": "okng",
+      "value": ""
+    },
+    {
+      "proc": "코로나 처리",
+      "item": "카메라",
+      "status": "방전상태 확인 카메라 실시간 녹화/저장 확인",
+      "type": "okng",
+      "value": ""
+    },
+    {
+      "proc": "코로나 처리",
+      "item": "칠러",
+      "status": "온도 이상 유무 (SV/PV) *지시서 참조",
+      "type": "input",
+      "value": [
+        {
+          "id": "v14-sv",
+          "type": "text",
+          "value": "25"
+        },
+        {
+          "id": "v14-pv",
+          "type": "text",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "proc": "도공",
+      "item": "온도·습도",
+      "status": "온습도는 관리기준 이내인가 (온도:10~30℃ / 습도:0~80%)",
+      "type": "input",
+      "value": [
+        {
+          "id": "v15-temp",
+          "type": "text",
+          "value": ""
+        },
+        {
+          "id": "v15-hum",
+          "type": "text",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "proc": "도공",
+      "item": "패스라인",
+      "status": "패스라인 연결상태는 이상 없는가",
+      "type": "okng",
+      "value": ""
+    },
+    {
+      "proc": "도공",
+      "item": "도료 투입상태",
+      "status": "*J도료는 3스톡탱크 공급 / K도료는 2스톡탱크 공급",
+      "type": "input",
+      "value": [
+        {
+          "id": "",
+          "type": "text",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "proc": "도공",
+      "item": "",
+      "status": "현재 도공중 종목의 도료와 O/F탱크 뒤 밸브 일치 확인",
+      "type": "okng",
+      "value": ""
+    },
+    {
+      "proc": "도공",
+      "item": "",
+      "status": "현재 도공중 종목의 도료와 스톡탱크 레벨제어 일치 확인",
+      "type": "okng",
+      "value": ""
+    },
+    {
+      "proc": "도공",
+      "item": "롤 회전상태",
+      "status": "각 롤의 회전상태 정상 및 이음/진동 확인",
+      "type": "okng",
+      "value": ""
+    },
+    {
+      "proc": "도공",
+      "item": "블레이드",
+      "status": "누름압 설정 상태는 관리범위 이내인가",
+      "type": "okng",
+      "value": ""
+    },
+    {
+      "proc": "도공",
+      "item": "",
+      "status": "MD위치 설정 상태는 관리범위 이내인가",
+      "type": "input",
+      "value": [
+        {
+          "id": "",
+          "type": "text",
+          "value": ""
+        },
+        {
+          "id": "",
+          "type": "text",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "proc": "도공",
+      "item": "그라비아 롤",
+      "status": "그라비아롤 회전 시 이음/진동은 없는가",
+      "type": "okng",
+      "value": ""
+    },
+    {
+      "proc": "도공",
+      "item": "도료의 순환",
+      "status": "도료의 드레인 밸브는 순환으로 되어있는가?",
+      "type": "okng",
+      "value": ""
+    },
+    {
+      "proc": "도공",
+      "item": "",
+      "status": "O/F 탱크 교반기 운전 및 굉음/진동/발열 확인",
+      "type": "okng",
+      "value": ""
+    },
+    {
+      "proc": "도공",
+      "item": "",
+      "status": "순환펌프 운전 및 굉음/진동/도료누액 확인",
+      "type": "okng",
+      "value": ""
+    },
+    {
+      "proc": "도공",
+      "item": "",
+      "status": "필터 압력 *관리범위: 0.2Mpa 이하",
+      "type": "input",
+      "value": [
+        {
+          "id": "v27-mpa",
+          "type": "text",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "proc": "도공",
+      "item": "도료의 온조",
+      "status": "본체 하부 냉각수 계기판 (SV/PV) *지시서 참조",
+      "type": "input",
+      "value": [
+        {
+          "id": "v28-sv",
+          "type": "text",
+          "value": "25"
+        },
+        {
+          "id": "v28-pv",
+          "type": "text",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "proc": "도공",
+      "item": "",
+      "status": "히팅제어 전원 ON/OFF",
+      "type": "input",
+      "value": [
+        {
+          "id": "v29-heat",
+          "type": "select-one",
+          "value": "선택"
+        }
+      ]
+    },
+    {
+      "proc": "도공",
+      "item": "",
+      "status": "오버플로우 탱크내 액의 온도",
+      "type": "input",
+      "value": [
+        {
+          "id": "",
+          "type": "text",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "proc": "제습기",
+      "item": "제습기 동작상태",
+      "status": "제습기는 운전(RUN)중이며, 굉음/진동은 없는가",
+      "type": "okng",
+      "value": ""
+    },
+    {
+      "proc": "제습기",
+      "item": "도입 공기",
+      "status": "온도에 이상은 없는가 (Temp/Dew)",
+      "type": "input",
+      "value": [
+        {
+          "id": "",
+          "type": "text",
+          "value": ""
+        },
+        {
+          "id": "",
+          "type": "text",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "proc": "건조",
+      "item": "기재막",
+      "status": "사행·접히지 않은가",
+      "type": "okng",
+      "value": ""
+    },
+    {
+      "proc": "건조",
+      "item": "패스라인",
+      "status": "패스라인 연결상태는 이상 없는가",
+      "type": "okng",
+      "value": ""
+    },
+    {
+      "proc": "건조",
+      "item": "각 롤/흡입롤",
+      "status": "각 롤/흡입롤 회전상태 정상 및 이음/진동 확인",
+      "type": "okng",
+      "value": ""
+    },
+    {
+      "proc": "건조",
+      "item": "흡입롤 모터",
+      "status": "흡입롤 모터 동작 및 굉음/진동 확인",
+      "type": "okng",
+      "value": ""
+    },
+    {
+      "proc": "건조",
+      "item": "출구막",
+      "status": "표면 상태에 이상은 없는가 (모요우,얼룩,스지 등)",
+      "type": "okng",
+      "value": ""
+    },
+    {
+      "proc": "건조",
+      "item": "댐퍼 개폐",
+      "status": "생산 시 건조로 댐퍼 개폐는 조건작업지시서와 동일한가?",
+      "type": "input",
+      "value": [
+        {
+          "id": "v38-damper",
+          "type": "select-one",
+          "value": "선택"
+        }
+      ]
+    },
+    {
+      "proc": "EPC/ 트리밍",
+      "item": "EPC",
+      "status": "EPC동작상태(센서 움직임)는 이상이 없는가",
+      "type": "okng",
+      "value": ""
+    },
+    {
+      "proc": "EPC/ 트리밍",
+      "item": "",
+      "status": "요동속도, 센서 위치는 작업지시서와 맞는가",
+      "type": "okng",
+      "value": ""
+    },
+    {
+      "proc": "EPC/ 트리밍",
+      "item": "트리밍 롤",
+      "status": "회전상태 정상, 이음/진동/주변 금속이물 확인",
+      "type": "okng",
+      "value": ""
+    },
+    {
+      "proc": "★IR계",
+      "item": "동작상태",
+      "status": "측정동작 시 이음/이동불량/진동은 없는가",
+      "type": "okng",
+      "value": ""
+    },
+    {
+      "proc": "★IR계",
+      "item": "두께 측정치",
+      "status": "평균치 ave. *도공조건 지시서 규격 참조",
+      "type": "input",
+      "value": [
+        {
+          "id": "",
+          "type": "text",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "proc": "검사기",
+      "item": "형광등",
+      "status": "50000(hr) 사용 시 교체 (100hr 시 보고)",
+      "type": "input",
+      "value": [
+        {
+          "id": "v44-hr",
+          "type": "text",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "proc": "검사기",
+      "item": "검사막",
+      "status": "스지나 주름같은 건 없는가",
+      "type": "okng",
+      "value": ""
+    },
+    {
+      "proc": "검사기",
+      "item": "레시피",
+      "status": "지시서상 레시피와 자동검사기 설정 레시피 일치 확인",
+      "type": "input",
+      "value": [
+        {
+          "id": "v46-recipe",
+          "type": "select-one",
+          "value": "선택"
+        }
+      ]
+    },
+    {
+      "proc": "권취",
+      "item": "축 회전상태",
+      "status": "권취부 축 회전 시 이음,진동은 없는가",
+      "type": "okng",
+      "value": ""
+    },
+    {
+      "proc": "권취",
+      "item": "MR막",
+      "status": "주름·단면 엇갈림은 없는가",
+      "type": "okng",
+      "value": ""
+    },
+    {
+      "proc": "권취",
+      "item": "",
+      "status": "MR의 대전량 (Roll No. / 측정치) *16 kV이하",
+      "type": "input",
+      "value": [
+        {
+          "id": "v49-lot",
+          "type": "text",
+          "value": "a111"
+        },
+        {
+          "id": "",
+          "type": "text",
+          "value": ""
+        },
+        {
+          "id": "v49-kv",
+          "type": "text",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "proc": "권취",
+      "item": "",
+      "status": "대전장치 출력 *정상: OFF상태 (ON시 조장 연락)",
+      "type": "input",
+      "value": [
+        {
+          "id": "v50-charge",
+          "type": "select-one",
+          "value": "선택"
+        }
+      ]
+    },
+    {
+      "proc": "권취",
+      "item": "",
+      "status": "이오나이저(제전장치)는 정상동작 하고 있는가",
+      "type": "okng",
+      "value": ""
+    },
+    {
+      "proc": "권취",
+      "item": "",
+      "status": "오실레이트는 동작하고 있는가 (FA)",
+      "type": "okng",
+      "value": ""
+    },
+    {
+      "proc": "권취",
+      "item": "MR 리프트",
+      "status": "MR리프트의 쿠션 재질의 마모/이물발생 확인",
+      "type": "okng",
+      "value": ""
+    },
+    {
+      "proc": "권취",
+      "item": "패스라인",
+      "status": "건조출구~권취까지 패스라인 연결상태 이상 없는가",
+      "type": "okng",
+      "value": ""
+    },
+    {
+      "proc": "권취",
+      "item": "에어발란스",
+      "status": "공급압력 벨브 열림 확인, 압력 0.6Mpa이상",
+      "type": "input",
+      "value": [
+        {
+          "id": "v55-mpa",
+          "type": "text",
+          "value": "11"
+        }
+      ]
+    },
+    {
+      "proc": "권취",
+      "item": "니어롤 위치",
+      "status": "니어롤이 후진되어 있거나, 막과 접촉 확인",
+      "type": "okng",
+      "value": "ok"
+    },
+    {
+      "proc": "권취",
+      "item": "롤 회전상태",
+      "status": "각 롤 회전상태 정상 및 이음/진동 확인",
+      "type": "okng",
+      "value": "ok"
+    },
+    {
+      "proc": "기타",
+      "item": "클린부스 동작",
+      "status": "(상시)권출/권취부 클린부스내 FFU 전원 ON 확인",
+      "type": "okng",
+      "value": "ok"
+    },
+    {
+      "proc": "기타",
+      "item": "외기 FFU 동작",
+      "status": "(동계 10~3月) 외기 FFU 전원 ON 및 압력계/밸브 확인",
+      "type": "okng",
+      "value": "ok"
+    },
+    {
+      "proc": "기타",
+      "item": "",
+      "status": "(하계 4~9月) 외기 FFU 전원이 OFF 확인",
+      "type": "okng",
+      "value": "ok"
+    },
+    {
+      "proc": "기타",
+      "item": "라인 온도·습도",
+      "status": "온습도는 관리기준 이내인가 (온도:10~30℃ / 습도:0~80%)",
+      "type": "input",
+      "value": [
+        {
+          "id": "v62-temp",
+          "type": "text",
+          "value": ""
+        },
+        {
+          "id": "v62-hum",
+          "type": "text",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "proc": "기타",
+      "item": "에어컨 동작상태",
+      "status": "냉방/난방/제습모드 또는 정지 상태인가? (*송풍모드 작동 금지)",
+      "type": "okng",
+      "value": "ok"
+    },
+    {
+      "proc": "기타",
+      "item": "순수 변색상태",
+      "status": "순수를 비커에 받아 색 변화 상태 유무 확인",
+      "type": "okng",
+      "value": ""
+    },
+    {
+      "proc": "기타",
+      "item": "이오나이저 알람",
+      "status": "판넬상에서 이오나이저의 알람 발생이 없는가",
+      "type": "okng",
+      "value": ""
+    },
+    {
+      "proc": "감시실",
+      "item": "FA시스템",
+      "status": "도공라인/도공실의 모든 FA트랜드는 정상인가 (이전 12시간분)",
+      "type": "okng",
+      "value": ""
+    },
+    {
+      "proc": "감시실",
+      "item": "",
+      "status": "체크 일시 기입",
+      "type": "input",
+      "value": [
+        {
+          "id": "v67-datetime",
+          "type": "datetime-local",
+          "value": ""
+        }
+      ]
+    }
+  ]
+}

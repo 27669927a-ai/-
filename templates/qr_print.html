@@ -1,0 +1,95 @@
+{% extends "base_layout.html" %}
+
+{% block title %}공정별 QR코드 — TPK{% endblock %}
+
+{% block extra_css %}
+.qr-page-title { font-size:1.3rem; font-weight:900; color:#1a2e5a; margin-bottom:4px; }
+.qr-page-sub   { font-size:.8rem; color:#8892a4; margin-bottom:24px; }
+.btn-print-qr  {
+    background: #1a2e5a; color:#fff; border:none;
+    border-radius:9px; padding:10px 24px;
+    font-size:.85rem; font-weight:700; cursor:pointer;
+    margin-bottom:24px; transition:.15s;
+}
+.btn-print-qr:hover { background:#2e5baa; }
+.qr-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 16px;
+}
+.qr-card {
+    background:#fff; border-radius:14px; padding:18px 14px;
+    text-align:center; box-shadow:0 1px 8px rgba(0,40,120,0.07);
+    border:1px solid #eaeef5;
+}
+.qr-card .proc-name { font-size:.9rem; font-weight:800; color:#1a2e5a; margin-bottom:12px; }
+.qr-card img { width:140px; height:140px; border-radius:8px; }
+.qr-card .loading {
+    width:140px; height:140px; background:#f0f4f8; border-radius:8px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:.75rem; color:#aaa; margin:0 auto;
+}
+.qr-card .qr-label { font-size:.65rem; color:#aaa; margin-top:6px; word-break:break-all; }
+@media print {
+    .btn-print-qr { display:none; }
+    .qr-grid { grid-template-columns: repeat(4, 1fr); gap:10px; }
+    .qr-card { box-shadow:none; border:1px solid #ddd; padding:12px; }
+}
+{% endblock %}
+
+{% block content %}
+<div class="qr-page-title">공정별 QR코드</div>
+<div class="qr-page-sub">각 공정 설비 옆에 부착하세요. 운전상태 체크시트에서 공정 셀 클릭 → 카메라로 스캔 → 인증 완료.</div>
+
+<button class="btn-print-qr" onclick="window.print()">🖨 인쇄하기</button>
+
+<div class="qr-grid" id="proc-grid"></div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const SECTIONS = [
+    { key:'권출',     label:'권출' },
+    { key:'코로나처리', label:'코로나처리' },
+    { key:'도공',     label:'도공' },
+    { key:'제습기',   label:'제습기' },
+    { key:'건조',     label:'건조' },
+    { key:'EPC트리밍', label:'EPC/트리밍' },
+    { key:'IR계',     label:'IR계' },
+    { key:'검사기',   label:'검사기' },
+    { key:'권취',     label:'권취' },
+    { key:'기타',     label:'기타' },
+    { key:'감시실',   label:'감시실' },
+];
+
+async function renderAll() {
+    const grid = document.getElementById('proc-grid');
+    for (const sec of SECTIONS) {
+        const card = document.createElement('div');
+        card.className = 'qr-card';
+        card.innerHTML = `
+            <div class="proc-name">${sec.label}</div>
+            <div class="loading" id="qr-${sec.key}">생성 중...</div>
+            <div class="qr-label" id="ql-${sec.key}">TPK-PROC:${sec.key}</div>
+        `;
+        grid.appendChild(card);
+
+        try {
+            const res  = await fetch(`/api/qr_image?content=${encodeURIComponent('TPK-PROC:' + sec.key)}&label=${encodeURIComponent(sec.label)}`);
+            const data = await res.json();
+            const el   = document.getElementById('qr-' + sec.key);
+            if (data.image) {
+                const img = document.createElement('img');
+                img.src = data.image;
+                el.replaceWith(img);
+            } else {
+                el.textContent = '생성 실패';
+            }
+        } catch(e) {
+            document.getElementById('qr-' + sec.key).textContent = '오류: ' + e.message;
+        }
+    }
+}
+renderAll();
+</script>
+{% endblock %}

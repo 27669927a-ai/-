@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: 'Malgun Gothic'; padding: 20px; font-size: 12px; }
+        .header-table { width: 100%; border: none; margin-bottom: 20px; }
+        .title { text-align: center; font-size: 20px; font-weight: bold; text-decoration: underline; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid black; padding: 8px; text-align: center; }
+        th { background-color: #f2f2f2; }
+        .category { background-color: #eee; font-weight: bold; width: 80px; }
+        .item-name { width: 120px; text-align: left; padding-left: 10px; }
+        .content { text-align: left; padding-left: 10px; height: 30px; }
+    </style>
+</head>
+<body>
+    <div class="title">《 TPK 도공라인 운전 상태 체크표 》</div>
+    <br>
+    <table class="header-table" style="border:none;">
+        <tr style="border:none;">
+            <td style="border:none; text-align:left; width: 70%;">
+                도공막 종목: {{ data.item_name }}<br>
+                도공막 LOT: {{ data.lot_no }}<br>
+                체크일: {{ data.check_date }} ({{ data.shift }})
+            </td>
+            <td style="border:none; text-align:right;">
+                <table style="width: 200px; float:right;">
+                    <tr><th>점검자</th><th>조장승인</th></tr>
+                    <tr><td style="height:40px;">{{ data.worker }}</td><td></td></tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+
+    <table>
+        <thead>
+            <tr><th>공정</th><th>항목</th><th>상태 및 수치</th></tr>
+        </thead>
+        <tbody>
+            <tr><td rowspan="3" class="category">권출</td><td class="item-name">축 회전상태</td><td class="content">{{ data.unwind_shaft }}</td></tr>
+            <tr><td class="item-name">롤 회전상태</td><td class="content">{{ data.unwind_roll }}</td></tr>
+            <tr><td class="item-name">에어발란스</td><td class="content">{{ data.unwind_air }} MPa</td></tr>
+            
+            <tr><td rowspan="3" class="category">코로나</td><td class="item-name">출력 감시</td><td class="content">{{ data.corona_output }} kW</td></tr>
+            <tr><td class="item-name">칠러 온도</td><td class="content">{{ data.corona_chiller }} °C</td></tr>
+            <tr><td class="item-name">온도/습도</td><td class="content">{{ data.env_temp }} °C / {{ data.env_hum }} %</td></tr>
+
+            <tr><td rowspan="3" class="category">도공</td><td class="item-name">도료 투입상태</td><td class="content">{{ data.coating_input }}</td></tr>
+            <tr><td class="item-name">블레이드</td><td class="content">{{ data.coating_blade }}</td></tr>
+            <tr><td class="item-name">MD 위치</td><td class="content">{{ data.coating_md }}</td></tr>
+
+            <tr>
+                <td colspan="2" class="category" style="color: red;">특이사항 (!)</td>
+                <td class="content" style="height: 80px;">{{ data.log_content }}</td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

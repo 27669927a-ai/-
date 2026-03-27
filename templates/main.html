@@ -1,0 +1,159 @@
+{% extends "base_layout.html" %}
+{% block title %}대시보드 — TPK{% endblock %}
+
+{% block extra_css %}
+/* 날짜/시간 */
+.dashboard-date { font-size:.78rem; color:#8892a4; font-weight:500; }
+
+/* 카드 */
+.quick-card {
+    background:#fff; border-radius:14px; padding:22px 24px 18px;
+    box-shadow:0 1px 8px rgba(0,40,120,.06); border:1px solid #eaeef5;
+    transition:all .2s; text-decoration:none !important; display:block;
+}
+.quick-card:hover { transform:translateY(-2px); box-shadow:0 6px 24px rgba(0,40,120,.11); border-color:#4d9fff; }
+.quick-card-tag { font-size:.62rem; font-weight:800; letter-spacing:2px; color:#4d9fff; text-transform:uppercase; margin-bottom:8px; }
+.quick-card-title { font-size:.95rem; font-weight:800; color:#1a2e5a; margin-bottom:4px; line-height:1.3; }
+.quick-card-sub { font-size:.75rem; color:#8892a4; margin-bottom:14px; }
+.quick-card-line { height:2px; width:28px; background:linear-gradient(90deg,#4d9fff,#a8d4ff); border-radius:2px; margin-top:12px; transition:width .2s; }
+.quick-card:hover .quick-card-line { width:48px; }
+
+/* 섹션 레이블 */
+.section-label { font-size:.72rem; font-weight:700; letter-spacing:1.5px; color:#8892a4; text-transform:uppercase; margin-bottom:10px; margin-top:24px; }
+
+/* 알림 패널 */
+.op-alert-panel { background:#fff; border-radius:14px; border-left:4px solid #c0392b; box-shadow:0 2px 12px rgba(192,57,43,.1); margin-bottom:1.5rem; padding:20px 24px; }
+.op-alert-title { font-size:.88rem; font-weight:700; color:#c0392b; display:flex; align-items:center; gap:8px; margin-bottom:6px; }
+.op-alert-title .dot { width:8px; height:8px; background:#c0392b; border-radius:50%; animation:blink 1.2s infinite; flex-shrink:0; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.15} }
+.op-alert-meta { font-size:.73rem; color:#aaa; margin-bottom:12px; }
+.op-alert-clear { margin-left:auto; font-size:.73rem; color:#aaa; background:#f8f9fc; border:1px solid #e3e6f0; border-radius:6px; padding:3px 10px; cursor:pointer; }
+.op-alert-table { width:100%; border-collapse:collapse; font-size:.8rem; }
+.op-alert-table thead th { background:#1a2e5a; color:#fff; padding:9px 10px; text-align:center; font-weight:600; font-size:.74rem; }
+.op-alert-table tbody td { padding:8px 10px; border-bottom:1px solid #f0f2f5; vertical-align:middle; }
+.op-alert-table tbody tr:last-child td { border-bottom:none; }
+.badge-ng    { display:inline-block; background:#c0392b; color:#fff; font-size:.68rem; font-weight:800; padding:2px 7px; border-radius:5px; }
+.badge-blank { display:inline-block; background:#e67e22; color:#fff; font-size:.68rem; font-weight:800; padding:2px 7px; border-radius:5px; }
+.badge-range { display:inline-block; background:#8e44ad; color:#fff; font-size:.68rem; font-weight:800; padding:2px 7px; border-radius:5px; }
+.op-ok-msg { background:#f0faf4; border:1px solid #b7dfca; border-radius:10px; padding:14px 18px; font-size:.84rem; color:#27ae60; font-weight:600; margin-bottom:1.5rem; }
+.alert-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+
+@media (max-width:768px) {
+    .op-alert-panel { padding:14px; }
+    .op-alert-table { font-size:.72rem; min-width:520px; }
+}
+{% endblock %}
+
+{% block content %}
+
+<!-- 날짜 -->
+<div class="d-flex align-items-center justify-content-between mb-3">
+    <div class="dashboard-date" id="currentDateTime"></div>
+</div>
+
+<!-- 알림 패널 -->
+<div id="alert-inject-point"></div>
+
+<!-- 현장 데이터 입력 -->
+<div class="section-label">현장 데이터 입력</div>
+<div class="row">
+    {% for item in logs %}
+    <div class="col-xl-3 col-md-6 col-12 mb-3">
+        <a href="{{ item.url }}" class="quick-card" data-item-id="{{ item.id }}">
+            <div class="quick-card-tag">{{ item.category | upper }}</div>
+            <div class="quick-card-title">{{ item.title }}</div>
+            <div class="quick-card-line"></div>
+        </a>
+    </div>
+    {% endfor %}
+    {% if not logs %}
+    <div class="col-12">
+        <div class="tpk-card">
+            <div class="text-center py-3" style="color:#aaa; font-size:.85rem;">
+                등록된 항목이 없습니다.<br>
+                <a href="/admin/settings?tab=additem" style="color:#4d9fff;">관리자 환경설정 → 항목 추가</a>에서 추가하세요.
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- 시스템 관리 -->
+<div class="section-label">시스템 관리</div>
+<div class="row">
+    <div class="col-xl-3 col-md-4 col-12 mb-3">
+        <a href="/admin/settings" class="quick-card">
+            <div class="quick-card-tag">SETTINGS</div>
+            <div class="quick-card-title">관리자 환경설정</div>
+            <div class="quick-card-sub">경로 및 메뉴 설정</div>
+            <div class="quick-card-line"></div>
+        </a>
+    </div>
+    <div class="col-xl-3 col-md-4 col-12 mb-3">
+        <a href="/qr" class="quick-card">
+            <div class="quick-card-tag">QR</div>
+            <div class="quick-card-title">공정별 QR코드</div>
+            <div class="quick-card-sub">QR 생성 및 인쇄</div>
+            <div class="quick-card-line"></div>
+        </a>
+    </div>
+    <div class="col-xl-3 col-md-4 col-12 mb-3">
+        <a href="/admin/logs" class="quick-card">
+            <div class="quick-card-tag">HISTORY</div>
+            <div class="quick-card-title">이력 조회</div>
+            <div class="quick-card-sub">기록 확인</div>
+            <div class="quick-card-line"></div>
+        </a>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+/* 날짜/시간 */
+function updateDateTime() {
+    var now = new Date();
+    var days = ['일','월','화','수','목','금','토'];
+    var el = document.getElementById('currentDateTime');
+    if (el) el.textContent = now.getFullYear() + '년 ' + (now.getMonth()+1) + '월 ' + now.getDate() + '일 (' + days[now.getDay()] + ') ' + String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
+}
+updateDateTime();
+setInterval(updateDateTime, 60000);
+
+/* 알림 패널 */
+(function () {
+    var raw     = localStorage.getItem('tpk-operation-alerts');
+    var updated = localStorage.getItem('tpk-operation-alerts-updated');
+    var point   = document.getElementById('alert-inject-point');
+    if (!point || !raw) return;
+    var alerts = []; try { alerts = JSON.parse(raw); } catch(e) { return; }
+    if (alerts.length === 0) {
+        point.innerHTML = '<div class="op-ok-msg"><i class="bi bi-check-circle me-2"></i>운전상태 체크표에 이상 항목이 없습니다.</div>';
+        return;
+    }
+    var metaText = updated ? '마지막 업데이트: ' + new Date(updated).toLocaleString('ko-KR') : '';
+    var rows = alerts.map(function(a) {
+        var badge = a.state==='NG' ? '<span class="badge-ng">⚠ NG</span>' : a.state==='범위이탈' ? '<span class="badge-range">⚠ 범위이탈</span>' : '<span class="badge-blank">미기입</span>';
+        return '<tr><td style="text-align:center;font-weight:700;">'+h(a.line)+'</td><td style="text-align:center;">'+h(a.shift)+'</td><td style="text-align:center;">'+h(a.date)+'</td><td style="text-align:center;">'+h(a.writer)+'</td><td style="text-align:center;">'+h(a.proc)+'</td><td>'+h(a.status)+'</td><td style="text-align:center;">'+badge+'</td><td style="text-align:center;color:#aaa;">'+h(a.time)+'</td></tr>';
+    }).join('');
+    point.innerHTML = '<div class="op-alert-panel"><div class="op-alert-title"><span class="dot"></span>이상 항목 알림<button class="op-alert-clear" onclick="clearAlerts()">지우기</button></div>'+(metaText?'<div class="op-alert-meta">'+h(metaText)+'</div>':'')+'<div class="alert-scroll"><table class="op-alert-table"><thead><tr><th>라인</th><th>직</th><th>날짜</th><th>작성자</th><th>공정</th><th>항목/점검기준</th><th>상태</th><th>시각</th></tr></thead><tbody>'+rows+'</tbody></table></div></div>';
+})();
+
+function h(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function clearAlerts(){
+    if(!confirm('알림을 지우시겠습니까?')) return;
+    localStorage.removeItem('tpk-operation-alerts');
+    localStorage.removeItem('tpk-operation-alerts-updated');
+    var p = document.getElementById('alert-inject-point');
+    if(p) p.innerHTML='';
+}
+
+/* 사이드바 우클릭 차단 */
+var sb = document.getElementById('accordionSidebar') || document.querySelector('.app-sidebar');
+if (sb) sb.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+document.querySelectorAll('.quick-card').forEach(function(el){
+    el.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+});
+</script>
+{% endblock %}

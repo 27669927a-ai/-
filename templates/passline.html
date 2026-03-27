@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TPK 패스라인 체크시트</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --brand-blue: #0046AD;
+    --brand-blue-dark: #003280;
+    --brand-blue-light: #E8F0FE;
+    --brand-blue-mid: #5B8FD4;
+    --surface: #FAFBFD;
+    --surface-alt: #F1F4F9;
+    --border: #D8DFE9;
+    --border-light: #E8ECF2;
+    --text-primary: #1A2332;
+    --text-secondary: #5A6B80;
+    --text-muted: #8B97A7;
+    --danger: #DC3545;
+    --danger-bg: #FFF5F5;
+    --success: #198754;
+    --white: #FFFFFF;
+    --shadow-sm: 0 1px 3px rgba(0,40,100,0.06);
+    --shadow-md: 0 4px 16px rgba(0,40,100,0.08);
+    --shadow-lg: 0 8px 32px rgba(0,40,100,0.10);
+    --radius: 10px;
+    --radius-lg: 16px;
+    --v-color: #27ae60;
+    --slash-color: #bbb;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--surface);
+    color: var(--text-primary);
+    min-height: 100vh;
+  }
+
+  /* ─── Top Navigation Bar (1번과 동일) ─── */
+  .top-bar {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+    box-shadow: var(--shadow-sm);
+  }
+  .logo-area { display: flex; align-items: center; gap: 16px; }
+  .logo-text {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 1.6rem;
+    color: var(--brand-blue);
+    letter-spacing: -0.5px;
+    line-height: 1;
+  }
+  .logo-text span {
+    font-weight: 400;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    display: block;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .logo-divider { width: 1px; height: 32px; background: var(--border); }
+  .system-label { font-size: 0.8rem; font-weight: 500; color: var(--text-secondary); letter-spacing: 0.5px; }
+
+  .top-bar-right { display: flex; align-items: center; gap: 12px; }
+
+  /* 1번과 동일한 뒤로가기 버튼 */
+  .btn-back {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--brand-blue);
+    text-decoration: none;
+    padding: 6px 14px;
+    border: 1px solid var(--brand-blue);
+    border-radius: 6px;
+    margin-right: 10px;
+    transition: all 0.2s;
+  }
+  .btn-back:hover { background: var(--brand-blue); color: white; }
+
+  .status-dot {
+    width: 8px; height: 8px;
+    background: var(--success);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+  .status-label { font-size: 0.78rem; color: var(--text-muted); font-weight: 500; }
+
+  /* ─── Main Container ─── */
+  .main-wrap { max-width: 1440px; margin: 0 auto; padding: 24px 28px 48px; }
+
+  /* ─── Header Card (1번과 동일) ─── */
+  .header-card {
+    background: linear-gradient(135deg, var(--brand-blue) 0%, var(--brand-blue-dark) 100%);
+    border-radius: var(--radius-lg);
+    padding: 28px 36px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    animation: fadeUp 0.5s ease-out;
+  }
+  .header-card::before {
+    content: '';
+    position: absolute;
+    top: -40%; right: -10%;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    position: relative;
+    z-index: 1;
+  }
+  .header-title {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 700;
+    font-size: 1.45rem;
+    color: var(--white);
+    letter-spacing: -0.3px;
+  }
+  .header-title .bracket { font-weight: 400; opacity: 0.7; }
+
+  .line-select {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--brand-blue);
+    background: var(--white);
+    border: none;
+    border-radius: 8px;
+    padding: 4px 12px;
+    cursor: pointer;
+    outline: none;
+    text-align: center;
+    min-width: 56px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    transition: box-shadow 0.2s;
+  }
+  .line-select:focus { box-shadow: 0 0 0 3px rgba(255,255,255,0.4); }
+
+  /* ─── Info Panel (1번과 동일) ─── */
+  .info-panel {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px 28px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-sm);
+    animation: fadeUp 0.5s ease-out 0.1s both;
+  }
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  .info-field { display: flex; align-items: center; gap: 10px; }
+  .info-label {
+    font-size: 0.82rem; font-weight: 600; color: var(--text-secondary);
+    white-space: nowrap; padding: 6px 12px;
+    background: var(--surface-alt); border-radius: 6px;
+  }
+  .info-input, .info-select {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 0.88rem; font-weight: 500; color: var(--text-primary);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 7px 12px; background: var(--white);
+    outline: none; flex: 1; transition: border-color 0.2s, box-shadow 0.2s;
+    text-align: center;
+  }
+  .info-input:focus, .info-select:focus {
+    border-color: var(--brand-blue-mid);
+    box-shadow: 0 0 0 3px var(--brand-blue-light);
+  }
+
+  /* ─── Diagram / Legend Section ─── */
+  .diagram-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-sm);
+    animation: fadeUp 0.5s ease-out 0.15s both;
+  }
+  /* info + legend row */
+  .info-legend-row {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    padding: 20px 28px;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .info-legend-row .info-fields { flex: 1; display: flex; align-items: center; }
+  /* diagram strip */
+  .diagram-strip {
+    padding: 14px 28px;
+    background: var(--surface-alt);
+  }
+
+  /* Upload zone — matches doc3 exactly */
+  .upload-zone {
+    border: 2px dashed var(--border);
+    border-radius: var(--radius);
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    background: var(--surface-alt);
+  }
+  .upload-zone:hover, .upload-zone.dragover {
+    border-color: var(--brand-blue-mid);
+    background: var(--brand-blue-light);
+  }
+  .upload-zone img { max-width: 100%; height: auto; display: block; border-radius: 6px; }
+  .upload-zone input[type="file"] { display: none; }
+
+  /* placeholder */
+  .upload-placeholder { text-align: center; color: var(--text-muted); padding: 30px; }
+  .upload-placeholder .icon { font-size: 2.4rem; margin-bottom: 8px; }
+  .upload-placeholder p { font-size: 0.82rem; margin: 3px 0; }
+  .upload-placeholder .sub { font-size: 0.72rem; color: #aaa; }
+
+  /* ✕ remove button — hidden, shows on hover when has-image */
+  .upload-zone .remove-btn {
+    position: absolute; top: 8px; right: 8px;
+    background: rgba(220,53,69,0.85); color: #fff;
+    border: none; border-radius: 50%;
+    width: 28px; height: 28px; font-size: 15px;
+    cursor: pointer;
+    display: none;
+    align-items: center; justify-content: center;
+    z-index: 2;
+  }
+  .upload-zone.has-image .remove-btn { display: none; }
+  .upload-zone.has-image:hover .remove-btn { display: flex; }
+  .upload-zone.has-image .upload-placeholder { display: none; }
+  .upload-zone.has-image { cursor: default; }
+
+  /* legend zone (compact) */
+  .legend-zone-wrap { flex-shrink: 0; width: 220px; margin-left: 20px; }
+  .legend-zone-wrap .upload-zone { min-height: 80px; }
+  .legend-zone-wrap .upload-placeholder { padding: 12px; }
+  .legend-zone-wrap .upload-placeholder .icon { font-size: 1.5rem; margin-bottom: 4px; }
+  .legend-zone-wrap .upload-placeholder p { font-size: 0.75rem; margin: 2px 0; }
+
+
+  /* ─── Table Styles (1번과 동일) ─── */
+  .table-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    animation: fadeUp 0.5s ease-out 0.2s both;
+  }
+  .table-responsive { overflow-x: auto; }
+  table.check-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  table.check-table thead th {
+    background: var(--brand-blue);
+    color: var(--white);
+    font-weight: 600; font-size: 0.82rem;
+    padding: 13px 12px;
+    text-align: center; vertical-align: middle;
+    border: none; letter-spacing: 0.3px;
+    position: sticky; top: 0; z-index: 10;
+  }
+  table.check-table tbody td {
+    padding: 8px 10px;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--border-light);
+    border-right: 1px solid var(--border-light);
+  }
+
+  .process-cell {
+    background: var(--surface-alt) !important;
+    font-weight: 700; font-size: 0.84rem;
+    text-align: center; color: var(--text-primary);
+    border-right: 2px solid var(--border) !important;
+    letter-spacing: 0.5px;
+  }
+  .roll-num {
+    font-weight: 600; color: var(--brand-blue);
+    background: #f8f9fa; text-align: center;
+  }
+
+  .check-cell {
+    cursor: pointer; user-select: none;
+    font-size: 16px; font-weight: 800;
+    text-align: center;
+    min-width: 60px; min-height: 36px;
+    transition: background 0.1s;
+  }
+  .check-cell:hover { background: #E8F0FE; }
+  .check-cell.checked { color: var(--v-color); }
+  .check-cell.slashed { color: var(--slash-color); }
+
+  .sig-label {
+    background: var(--surface-alt);
+    font-weight: 600; font-size: 0.78rem;
+    text-align: center; color: var(--text-secondary);
+  }
+  .sig-cell { min-height: 36px; }
+
+  /* ─── Toolbar ─── */
+  .toolbar {
+    display: flex; gap: 10px;
+    margin-bottom: 16px; margin-top: 4px;
+    align-items: center;
+  }
+  .btn-tool {
+    padding: 8px 18px; font-size: 0.82rem; font-weight: 700;
+    border: none; border-radius: 7px; cursor: pointer;
+    transition: 0.15s;
+  }
+  .btn-save { background: var(--brand-blue); color: #fff; }
+  .btn-save:hover { background: var(--brand-blue-dark); }
+  .btn-reset { background: var(--surface-alt); color: var(--text-primary); border: 1px solid var(--border); }
+  .btn-reset:hover { background: var(--border); }
+  .count-label {
+    margin-left: auto;
+    font-size: 0.82rem; font-weight: 600;
+    color: var(--text-secondary);
+    background: var(--surface-alt);
+    padding: 6px 14px; border-radius: 6px;
+  }
+
+  /* ─── Roll Grid Layout ─── */
+  .sections-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .section-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+  .section-card table { width: 100%; border-collapse: collapse; }
+  .section-card table thead th {
+    background: var(--brand-blue);
+    color: var(--white); font-weight: 600; font-size: 0.78rem;
+    padding: 10px 8px; text-align: center;
+    position: static;
+  }
+  .section-card table tbody td {
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--border-light);
+    border-right: 1px solid var(--border-light);
+  }
+  .section-card .roll-num { font-size: 0.8rem; }
+  .section-card .check-cell { font-size: 14px; min-height: 30px; }
+
+  /* ─── Footer (1번과 동일) ─── */
+  .footer-bar { display: flex; justify-content: flex-end; padding: 20px 0 0; }
+  .btn-submit {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 700; font-size: 0.95rem;
+    color: var(--white);
+    background: linear-gradient(135deg, var(--brand-blue) 0%, var(--brand-blue-dark) 100%);
+    border: none; border-radius: 10px;
+    padding: 12px 40px; cursor: pointer;
+    box-shadow: var(--shadow-md);
+    transition: transform 0.15s, box-shadow 0.15s;
+    letter-spacing: 0.3px;
+  }
+  .btn-submit:hover { transform: translateY(-1px); box-shadow: var(--shadow-lg); }
+  .btn-submit:active { transform: translateY(0); }
+
+  /* ─── Save Toast ─── */
+  .save-toast {
+    position: fixed; top: 20px; left: 50%;
+    transform: translateX(-50%) translateY(-80px);
+    background: var(--v-color); color: #fff;
+    padding: 12px 30px; border-radius: 8px;
+    font-weight: 600; transition: 0.4s; z-index: 9999;
+    font-size: 0.9rem; box-shadow: var(--shadow-md);
+  }
+  .save-toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ─── Tab ─── */
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* ─── Animations ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 768px) {
+    .info-grid { grid-template-columns: 1fr; }
+    .main-wrap { padding: 12px; }
+    .diagram-flex { flex-direction: column; }
+    .upload-zone-legend { width: 100%; }
+    .sections-grid { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+  }
+
+  @media print {
+    .top-bar, .toolbar, .footer-bar, .image-actions { display: none !important; }
+    body { background: #fff; }
+  }
+</style>
+</head>
+<body>
+
+
+<!-- Save Toast -->
+<div id="save-toast" class="save-toast">✅ 저장 완료 — 공란에 "/" 표시됨</div>
+
+<!-- Top Navigation Bar (1번과 동일) -->
+<nav class="top-bar">
+  <div class="logo-area">
+    <div class="logo-text">
+      ASAHI KASEI
+      <span>Quality Management System</span>
+    </div>
+    <div class="logo-divider"></div>
+    <div class="system-label">TPK 패스라인 관리</div>
+  </div>
+  <div class="top-bar-right">
+    <a href="/" class="btn-back">메인으로 돌아가기</a>
+    <div class="status-dot"></div>
+    <span class="status-label">시스템 정상</span>
+  </div>
+</nav>
+
+<div class="main-wrap">
+  <div id="sheets-container"></div>
+</div>
+
+<script>
+const ADMIN_PASSWORD = '1234';
+
+const TPK_DATA = {
+  1: { sections: [
+    { name: '권출부', rolls: [1,2,3,4,5,6,7] },
+    { name: '열처리기', rolls: [8,9,10,11,12,13,14,15,16,17,18] },
+    { name: '코로나처리', rolls: [19,20,21,22,23,24,25,26,27,28,29,30,31] },
+    { name: '코터부', rolls: [32,33,34,35,36,37,38,39] },
+    { name: '건조로', rolls: [40,41,42,43,44,45,46] },
+    { name: '권취기_1', rolls: [47,48,49,50,51,52,53,54,55,56,57,58,59] },
+    { name: '권취기_2', rolls: [60,61,62,63,64,65,66,67,68] }
+  ]},
+  2: { sections: [
+    { name: '권출부', rolls: [1,2,3,4,5,6,7] },
+    { name: '코로나처리', rolls: [8,9,10,11,12,13,14,15,16] },
+    { name: '코터부', rolls: [17,18,19,20,21,22,23,24] },
+    { name: '건조로', rolls: [25,26,27,28,29,30,31] },
+    { name: '권취기_1', rolls: [32,33,34,35,36,37,38,39,40,41,42,43] },
+    { name: '권취기_2', rolls: [44,45,46,47,48,49,50,51,52,53] }
+  ]},
+  3: { sections: [
+    { name: '권출부', rolls: [1,2,3,4,5,6,7] },
+    { name: '열처리기', rolls: [8,9,10,11,12,13,14,15,16,17,18] },
+    { name: '코로나처리', rolls: [19,20,21,22,23,24,25,26,27,28] },
+    { name: '코터부', rolls: [29,30,31,32,33,34,35,36,37,38] },
+    { name: '건조로', rolls: [39,40,41,42,43,44,45] },
+    { name: '권취기_1', rolls: [46,47,48,49,50,51,52,53,54,55,56,57] },
+    { name: '권취기_2', rolls: [58,59,60,61,62,63,64,65,66,67,68] }
+  ]},
+  4: { sections: [
+    { name: '권출부', rolls: [1,2,3,4,5,6,7] },
+    { name: '열처리기', rolls: [8,9,10,11,12,13,14,15,16,17,18] },
+    { name: '코로나처리', rolls: [19,20,21,22,23,24,25,26,27] },
+    { name: '코터부', rolls: [28,29,30,31,32,33,34,35,36,37] },
+    { name: '건조로', rolls: [38,39,40,41,42,43,44] },
+    { name: '권취기_1', rolls: [45,46,47,48,49,50,51,52,53,54,55,56] },
+    { name: '권취기_2', rolls: [57,58,59,60,61,62,63,64] }
+  ]}
+};
+
+
+/* ───────────────────────────────
+   Storage 헬퍼 (localStorage 사용)
+─────────────────────────────── */
+async function storageSave(key, value) {
+  try { localStorage.setItem(key, value); } catch(e) { console.warn('storage.set failed', e); }
+}
+async function storageGet(key) {
+  try { return localStorage.getItem(key); } catch(e) { return null; }
+}
+async function storageDelete(key) {
+  try { localStorage.removeItem(key); } catch(e) { console.warn('storage.delete failed', e); }
+}
+
+/* ───────────────────────────────
+   이미지 업로드 & 저장 (doc3 방식)
+─────────────────────────────── */
+function triggerUpload(zoneId) {
+  const zone = document.getElementById('upload-zone-' + zoneId);
+  if (zone && zone.classList.contains('has-image')) return;
+  document.getElementById('file-' + zoneId).click();
+}
+
+function handleDragOver(e, id) {
+  e.preventDefault(); e.stopPropagation();
+  document.getElementById('upload-zone-' + id).classList.add('dragover');
+}
+function handleDragLeave(e, id) {
+  e.preventDefault(); e.stopPropagation();
+  document.getElementById('upload-zone-' + id).classList.remove('dragover');
+}
+function handleDrop(e, id) {
+  e.preventDefault(); e.stopPropagation();
+  const zone = document.getElementById('upload-zone-' + id);
+  zone.classList.remove('dragover');
+  const files = e.dataTransfer.files;
+  if (files.length > 0 && files[0].type.startsWith('image/')) loadImage(files[0], id);
+}
+
+function handleFileSelect(event, zoneId) {
+  const files = event.target.files;
+  if (files.length > 0) loadImage(files[0], zoneId);
+}
+
+function loadImage(file, id) {
+  const reader = new FileReader();
+  reader.onload = async function(e) {
+    const b64 = e.target.result;
+    await storageSave('passline-img-' + id, b64);
+    renderImage(id, b64);
+  };
+  reader.readAsDataURL(file);
+}
+
+function renderImage(zoneId, src) {
+  const zone = document.getElementById('upload-zone-' + zoneId);
+  if (!zone) return;
+  const existing = zone.querySelector('img');
+  if (existing) existing.remove();
+  const img = document.createElement('img');
+  img.src = src;
+  img.style.maxWidth = '100%';
+  img.style.height = 'auto';
+  img.style.borderRadius = '6px';
+  zone.appendChild(img);
+  zone.classList.add('has-image');
+}
+
+function renderEmptyZone(zoneId) {
+  const zone = document.getElementById('upload-zone-' + zoneId);
+  if (!zone) return;
+  const img = zone.querySelector('img');
+  if (img) img.remove();
+  zone.classList.remove('has-image');
+  const fi = document.getElementById('file-' + zoneId);
+  if (fi) fi.value = '';
+}
+
+async function removeImage(e, id) {
+  e.preventDefault(); e.stopPropagation();
+  const pw = prompt('이미지를 삭제하려면 관리자 비밀번호를 입력하세요:');
+  if (pw === null) return;
+  if (pw !== ADMIN_PASSWORD) { alert('❌ 비밀번호가 일치하지 않습니다.'); return; }
+  await storageDelete('passline-img-' + id);
+  renderEmptyZone(id);
+}
+
+async function loadSavedImages(num) {
+  for (const type of ['diagram', 'legend']) {
+    const key = `passline-img-${type}-${num}`;
+    const saved = await storageGet(key);
+    if (saved) renderImage(type + '-' + num, saved);
+  }
+}
+
+/* ───────────────────────────────
+   체크 셀 토글
+─────────────────────────────── */
+function toggleCheck(cell) {
+  if (cell.classList.contains('checked')) {
+    cell.classList.remove('checked');
+    cell.textContent = '';
+  } else {
+    cell.classList.remove('slashed');
+    cell.classList.add('checked');
+    cell.textContent = 'V';
+  }
+  updateCount(cell.dataset.tpk);
+}
+
+function updateCount(num) {
+  const tab = document.getElementById('tab-' + num);
+  if (!tab) return;
+  const all = tab.querySelectorAll('.check-cell').length;
+  const done = tab.querySelectorAll('.check-cell.checked').length;
+  const el = document.getElementById('count-' + num);
+  if (el) el.textContent = `체크: ${done} / ${all}`;
+}
+
+/* ───────────────────────────────
+   저장 / 초기화
+─────────────────────────────── */
+function saveSheet(num) {
+  const tab = document.getElementById('tab-' + num);
+  tab.querySelectorAll('.check-cell').forEach(cell => {
+    if (!cell.classList.contains('checked') && !cell.classList.contains('slashed')) {
+      cell.classList.add('slashed');
+      cell.textContent = '/';
+    }
+  });
+  updateCount(num);
+  showToast('✅ 저장 완료 — 공란에 "/" 표시됨');
+}
+
+function resetSheet(num) {
+  if (!confirm('체크 내용을 초기화하시겠습니까?')) return;
+  document.getElementById('tab-' + num).querySelectorAll('.check-cell').forEach(cell => {
+    cell.classList.remove('checked', 'slashed');
+    cell.textContent = '';
+  });
+  updateCount(num);
+}
+
+function showToast(msg) {
+  const toast = document.getElementById('save-toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2500);
+}
+
+/* ───────────────────────────────
+   탭 전환
+─────────────────────────────── */
+function switchTab(num) {
+  document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+  document.getElementById('tab-' + num).classList.add('active');
+  document.querySelectorAll('.line-select').forEach(sel => sel.value = num);
+}
+
+/* ───────────────────────────────
+   시트 빌드
+─────────────────────────────── */
+function buildSheet(num) {
+  const data = TPK_DATA[num];
+  const totalRolls = data.sections.reduce((s, sec) => s + sec.rolls.length, 0);
+  const today = new Date().toISOString().slice(0, 10);
+
+  let sectionsHTML = '';
+  data.sections.forEach(sec => {
+    let rowsHTML = sec.rolls.map(r =>
+      `<tr>
+        <td class="roll-num" style="width:50px;">${r}</td>
+        <td class="check-cell" data-tpk="${num}" onclick="toggleCheck(this)"></td>
+      </tr>`
+    ).join('');
+    rowsHTML += `<tr><td class="sig-label">담당</td><td class="sig-cell"></td></tr>
+                 <tr><td class="sig-label">조장</td><td class="sig-cell"></td></tr>`;
+    sectionsHTML += `
+      <div class="section-card">
+        <table><thead><tr><th colspan="2">${sec.name}</th></tr></thead>
+        <tbody>${rowsHTML}</tbody></table>
+      </div>`;
+  });
+
+  const lineOptions = [1,2,3,4].map(n =>
+    `<option value="${n}"${n===num?' selected':''}>${n}</option>`
+  ).join('');
+
+  return `
+  <div class="tab-content${num === 1 ? ' active' : ''}" id="tab-${num}">
+
+    <!-- Header Card (1번과 동일 구조) -->
+    <div class="header-card">
+      <div class="header-top">
+        <span class="header-title">
+          <span class="bracket">《</span> TPK－(
+        </span>
+        <select class="line-select" onchange="switchTab(Number(this.value))">${lineOptions}</select>
+        <span class="header-title">
+          ) 패스라인 체크시트 <span class="bracket">》</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- Info + Legend (같은 행) -->
+    <div class="diagram-card">
+      <div class="info-legend-row">
+        <div class="info-fields">
+          <div class="info-grid">
+            <div class="info-field">
+              <span class="info-label">체크일자</span>
+              <input type="date" class="info-input" value="${today}">
+            </div>
+            <div class="info-field">
+              <span class="info-label">직 구분</span>
+              <select class="info-select"><option>1직</option><option>2직</option></select>
+            </div>
+            <div class="info-field">
+              <span class="info-label">체크 사유</span>
+              <input type="text" class="info-input" placeholder="사유 입력">
+            </div>
+          </div>
+        </div>
+        <!-- 범례 (오른쪽 compact) -->
+        <div class="legend-zone-wrap">
+          <div class="upload-zone" id="upload-zone-legend-${num}"
+               ondrop="handleDrop(event,'legend-${num}')"
+               ondragover="handleDragOver(event,'legend-${num}')"
+               ondragleave="handleDragLeave(event,'legend-${num}')"
+               onclick="triggerUpload('legend-${num}')">
+            <button class="remove-btn" onclick="removeImage(event,'legend-${num}')">✕</button>
+            <input type="file" accept="image/*" id="file-legend-${num}" onchange="handleFileSelect(event,'legend-${num}')">
+            <div class="upload-placeholder">
+              <div class="icon">🔖</div>
+              <p><strong>범례</strong></p>
+              <p>드래그 또는 클릭</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 다이어그램 (아래 full-width) -->
+      <div class="diagram-strip">
+        <div class="upload-zone" id="upload-zone-diagram-${num}"
+             ondrop="handleDrop(event,'diagram-${num}')"
+             ondragover="handleDragOver(event,'diagram-${num}')"
+             ondragleave="handleDragLeave(event,'diagram-${num}')"
+             onclick="triggerUpload('diagram-${num}')">
+          <button class="remove-btn" onclick="removeImage(event,'diagram-${num}')">✕</button>
+          <input type="file" accept="image/*" id="file-diagram-${num}" onchange="handleFileSelect(event,'diagram-${num}')">
+          <div class="upload-placeholder">
+            <div class="icon">📷</div>
+            <p><strong>패스라인 다이어그램</strong></p>
+            <p>이미지를 드래그하여 놓거나 클릭하여 선택하세요</p>
+            <p class="sub">PNG, JPG, GIF 지원 · 자동 저장 · 삭제 시 관리자 인증 필요</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 툴바 -->
+    <div class="toolbar">
+      <button class="btn-tool btn-save" onclick="saveSheet(${num})">💾 저장 (공란→/)</button>
+      <button class="btn-tool btn-reset" onclick="resetSheet(${num})">↺ 초기화</button>
+      <span class="count-label" id="count-${num}">체크: 0 / ${totalRolls}</span>
+    </div>
+
+    <!-- 롤 체크 섹션 그리드 -->
+    <div class="sections-grid">
+      ${sectionsHTML}
+    </div>
+
+    <!-- Footer (1번과 동일) -->
+    <div class="footer-bar">
+      <button class="btn-submit" onclick="alert('데이터 전송 기능은 서버 연동 후 활성화됩니다.')">전체 데이터 서버로 전송</button>
+    </div>
+
+  </div>`;
+}
+
+/* ───────────────────────────────
+   초기화
+─────────────────────────────── */
+async function init() {
+  const container = document.getElementById('sheets-container');
+  let html = '';
+  for (let i = 1; i <= 4; i++) html += buildSheet(i);
+  container.innerHTML = html;
+
+  // 저장된 이미지 복원 (모든 탭)
+  for (let i = 1; i <= 4; i++) {
+    await loadSavedImages(i);
+    updateCount(i);
+  }
+}
+
+
+init();
+</script>
+</body>
+</html>

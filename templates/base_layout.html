@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}TPK 도공라인 운전관리{% endblock %}</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- AdminLTE v4 -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='adminlte/css/adminlte.min.css') }}">
+
+    <style>
+        /* ── 폰트 ── */
+        * { font-family: 'Noto Serif KR', serif !important; }
+
+        /* ── 사이드바 ── */
+        .app-sidebar { background: linear-gradient(180deg, #1a2e5a 0%, #0d1b3e 100%) !important; }
+        .sidebar-brand { background: transparent !important; border-bottom: 1px solid rgba(255,255,255,0.08); padding: 0 !important; }
+
+        /* ── 로고 ── */
+        .logo-wrap { padding: 20px 16px 16px; text-align: center; }
+        .logo-company { font-size:.55rem; font-weight:800; letter-spacing:4px; color:rgba(255,255,255,.38); text-transform:uppercase; margin-bottom:4px; }
+        .logo-name { font-size:1.4rem; font-weight:900; letter-spacing:5px; color:#fff; line-height:1.1; }
+        .logo-name em { color:#4d9fff; font-style:normal; }
+        .logo-kasei { font-size:.7rem; font-weight:700; letter-spacing:3px; color:rgba(255,255,255,.5); margin-top:2px; }
+        .logo-sub { font-size:.55rem; color:rgba(255,255,255,.22); margin-top:6px; }
+        .logo-line { width:40px; height:1.5px; background:linear-gradient(90deg,transparent,#4d9fff,transparent); margin:8px auto 0; border-radius:2px; }
+
+        /* ── 사이드바 메뉴 ── */
+        .sidebar-wrapper { overflow-y: auto; }
+        .nav-sidebar .nav-item .nav-link {
+            color: rgba(255,255,255,.75) !important;
+            border-radius: 8px !important;
+            margin: 2px 8px !important;
+            font-size: .84rem !important;
+            font-weight: 500 !important;
+        }
+        .nav-sidebar .nav-item .nav-link:hover {
+            color: #fff !important;
+            background: rgba(255,255,255,.1) !important;
+        }
+        .nav-sidebar .nav-item.menu-open > .nav-link {
+            color: #fff !important;
+            background: rgba(255,255,255,.08) !important;
+        }
+        .nav-sidebar .nav-item .nav-link.active {
+            background: rgba(77,159,255,.3) !important;
+            color: #fff !important;
+        }
+        /* 서브메뉴 */
+        .nav-treeview {
+            background: rgba(0,0,0,.15) !important;
+            border-radius: 8px;
+            margin: 2px 8px 4px !important;
+            padding: 4px 0 !important;
+        }
+        .nav-treeview .nav-item .nav-link {
+            color: rgba(255,255,255,.65) !important;
+            font-size: .82rem !important;
+            padding: 6px 14px !important;
+            border-radius: 6px !important;
+            margin: 1px 4px !important;
+        }
+        .nav-treeview .nav-item .nav-link:hover { color: #fff !important; background: rgba(255,255,255,.08) !important; }
+        .nav-treeview .nav-item .nav-link.active { background: rgba(77,159,255,.25) !important; color: #fff !important; }
+
+        /* 화살표 */
+        .nav-arrow { margin-left: auto !important; font-size: .75rem !important; transition: transform .2s !important; }
+        .menu-open > .nav-link .nav-arrow { transform: rotate(90deg) !important; }
+
+        /* 헤더 */
+        .nav-header { color: rgba(255,255,255,.35) !important; font-size:.62rem !important; letter-spacing:2px !important; font-weight:800 !important; padding:.9rem 1rem .3rem !important; }
+
+        /* ── 상단바 ── */
+        .app-header { background:#fff !important; border-bottom:1px solid #e0e4ef !important; box-shadow:0 1px 4px rgba(0,40,100,.06) !important; }
+        .topbar-logo { font-size:1.2rem; font-weight:800; color:#0046AD; letter-spacing:-.3px; line-height:1; }
+        .topbar-logo span { font-size:.6rem; color:#8B97A7; display:block; letter-spacing:2px; text-transform:uppercase; margin-top:1px; font-weight:400; }
+        .topbar-divider { width:1px; height:26px; background:#dde3f0; margin:0 12px; }
+        .topbar-label { font-size:.78rem; color:#5A6B80; font-weight:500; }
+        .status-dot { width:7px; height:7px; background:#198754; border-radius:50%; animation:pulse 2s infinite; display:inline-block; margin-right:4px; }
+        @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+        /* ── 콘텐츠 ── */
+        .app-main { background:#f0f2f8 !important; }
+        .app-content { padding: 24px 28px; }
+
+        /* ── 공통 카드 ── */
+        .tpk-card { background:#fff; border-radius:14px; padding:22px 24px; box-shadow:0 1px 8px rgba(0,40,120,.06); border:1px solid #eaeef5; margin-bottom:20px; }
+        .tpk-card-title { font-size:.88rem; font-weight:800; color:#1a2e5a; margin-bottom:16px; padding-bottom:12px; border-bottom:2px solid #f0f4ff; display:flex; align-items:center; gap:8px; }
+        .t-badge { width:26px; height:26px; border-radius:7px; background:linear-gradient(135deg,#1a2e5a,#2e5baa); display:inline-flex; align-items:center; justify-content:center; color:#fff; font-size:.72rem; font-weight:800; flex-shrink:0; }
+
+        /* ── 버튼 ── */
+        .btn-tpk { background:linear-gradient(135deg,#1a2e5a,#2e5baa); color:#fff; border:none; border-radius:8px; padding:8px 18px; font-size:.82rem; font-weight:700; cursor:pointer; }
+        .btn-tpk:hover { opacity:.88; color:#fff; }
+        .btn-tpk-sm { padding:6px 14px; font-size:.78rem; }
+        .btn-tpk-del { background:#fff0f0; border:1.5px solid #ffd0d0; border-radius:7px; padding:6px 14px; font-size:.78rem; font-weight:700; color:#e74a3b; cursor:pointer; }
+        .btn-tpk-del:hover { background:#ffe0e0; }
+
+        /* ── 입력 ── */
+        .tpk-input { border:1.5px solid #e8ecf5; border-radius:8px; padding:8px 12px; font-size:.85rem; width:100%; outline:none; }
+        .tpk-input:focus { border-color:#4d9fff; box-shadow:0 0 0 2px #4d9fff18; }
+
+        /* ── 안내 박스 ── */
+        .info-box-tpk { background:#f8f9fc; border-radius:8px; padding:10px 14px; font-size:.73rem; color:#8892a4; margin-bottom:16px; }
+        .success-box-tpk { background:#f0faf4; border-radius:8px; padding:10px 14px; font-size:.75rem; color:#27ae60; font-weight:600; }
+
+        /* ── 모바일 ── */
+        @media (max-width: 768px) {
+            .app-content { padding: 12px; }
+            .topbar-divider, .topbar-label { display: none !important; }
+            .topbar-logo { font-size: .95rem; }
+        }
+
+        {% block extra_css %}{% endblock %}
+    </style>
+</head>
+
+<body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+<div class="app-wrapper">
+
+    <!-- ───────────── 상단바 ───────────── -->
+    <nav class="app-header navbar navbar-expand">
+        <div class="container-fluid">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" data-lte-toggle="sidebar" href="#" role="button">
+                        <i class="bi bi-list fs-5"></i>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="d-flex align-items-center ms-2">
+                <a href="/" class="text-decoration-none">
+                    <div class="topbar-logo">
+                        ASAHI KASEI
+                        <span>Quality Management System</span>
+                    </div>
+                </a>
+                <div class="topbar-divider d-none d-md-block"></div>
+                <div class="topbar-label d-none d-md-block">TPK 도공라인 운전관리</div>
+            </div>
+
+            <ul class="navbar-nav ms-auto align-items-center gap-2">
+                <li class="nav-item d-none d-md-flex align-items-center">
+                    <span class="status-dot"></span>
+                    <small class="text-muted" style="font-size:.74rem;">시스템 정상</small>
+                </li>
+                <li class="nav-item">
+                    <a href="/logout" class="btn btn-sm"
+                       style="font-size:.75rem; border:1.5px solid #0046AD; color:#0046AD; border-radius:7px; padding:5px 14px;">
+                        로그아웃
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ───────────── 사이드바 ───────────── -->
+    <aside class="app-sidebar" data-bs-theme="dark">
+        <div class="sidebar-brand">
+            <a href="/" class="text-decoration-none d-block">
+                <div class="logo-wrap">
+                    <div class="logo-company">Quality Management</div>
+                    <div class="logo-name">AS<em>A</em>HI</div>
+                    <div class="logo-kasei">K A S E I</div>
+                    <div class="logo-sub">2공장 · 도공라인 운전관리</div>
+                    <div class="logo-line"></div>
+                </div>
+            </a>
+        </div>
+
+        <div class="sidebar-wrapper">
+            <nav class="mt-2">
+                <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" role="menu" data-accordion="false">
+
+                    <li class="nav-header">작업 관리</li>
+
+                    {% if not ml or ml.data_input %}
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="nav-icon bi bi-pencil-square"></i>
+                            <p>{{ ml.data_input if ml and ml.data_input else '현장 데이터 입력' }}<i class="nav-arrow bi bi-chevron-right ms-auto"></i></p>
+                        </a>
+                        <ul class="nav nav-treeview">
+                            {% for item in logs %}
+                            <li class="nav-item">
+                                <a href="{{ item.url }}" class="nav-link {% if request.path == item.url %}active{% endif %}">
+                                    <i class="nav-icon bi bi-file-text"></i>
+                                    <p>{{ item.title }}</p>
+                                </a>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </li>
+                    {% endif %}
+
+                    {% if not ml or ml.data_manage %}
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="nav-icon bi bi-bar-chart-line"></i>
+                            <p>{{ ml.data_manage if ml and ml.data_manage else '데이터 분석 및 관리' }}<i class="nav-arrow bi bi-chevron-right ms-auto"></i></p>
+                        </a>
+                        <ul class="nav nav-treeview">
+                            {% for item in sheets %}
+                            <li class="nav-item">
+                                <a href="{{ item.url }}" class="nav-link {% if request.path == item.url %}active{% endif %}">
+                                    <i class="nav-icon bi bi-file-earmark-bar-graph"></i>
+                                    <p>{{ item.title }}</p>
+                                </a>
+                            </li>
+                            {% endfor %}
+                            {% if not ml or ml.history %}
+                            <li class="nav-item">
+                                <a href="/admin/logs" class="nav-link {% if request.path == '/admin/logs' %}active{% endif %}">
+                                    <i class="nav-icon bi bi-clock-history"></i>
+                                    <p>{{ ml.history if ml and ml.history else '이력 조회' }}</p>
+                                </a>
+                            </li>
+                            {% endif %}
+                        </ul>
+                    </li>
+                    {% endif %}
+
+                    {% if custom_menus %}
+                    <li class="nav-header">추가 메뉴</li>
+                    {% for cm in custom_menus %}
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="nav-icon bi bi-folder"></i>
+                            <p>{{ cm.title }}<i class="nav-arrow bi bi-chevron-right ms-auto"></i></p>
+                        </a>
+                        <ul class="nav nav-treeview">
+                            {% for item in cm.items %}
+                            <li class="nav-item">
+                                <a href="{{ item.url }}" class="nav-link {% if request.path == item.url %}active{% endif %}">
+                                    <i class="nav-icon bi bi-file-text"></i>
+                                    <p>{{ item.title }}</p>
+                                </a>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </li>
+                    {% endfor %}
+                    {% endif %}
+
+                    <li class="nav-header">시스템</li>
+
+                    {% if not ml or ml.admin_settings %}
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="nav-icon bi bi-gear"></i>
+                            <p>{{ ml.admin_settings if ml and ml.admin_settings else '관리자 환경설정' }}<i class="nav-arrow bi bi-chevron-right ms-auto"></i></p>
+                        </a>
+                        <ul class="nav nav-treeview">
+                            <li class="nav-item">
+                                <a href="/admin/settings?tab=additem" class="nav-link {% if request.path=='/admin/settings' and (request.args.get('tab','additem')=='additem') %}active{% endif %}">
+                                    <i class="nav-icon bi bi-plus-circle"></i><p>항목 추가</p>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="/admin/settings?tab=path" class="nav-link {% if request.args.get('tab')=='path' %}active{% endif %}">
+                                    <i class="nav-icon bi bi-folder2-open"></i><p>저장 경로 설정</p>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="/admin/settings?tab=labels" class="nav-link {% if request.args.get('tab')=='labels' %}active{% endif %}">
+                                    <i class="nav-icon bi bi-type"></i><p>메뉴 이름 수정</p>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    {% endif %}
+
+                    {% if not ml or ml.qr_code %}
+                    <li class="nav-item">
+                        <a href="/qr" class="nav-link {% if request.path=='/qr' %}active{% endif %}">
+                            <i class="nav-icon bi bi-qr-code"></i>
+                            <p>{{ ml.qr_code if ml and ml.qr_code else '공정별 QR코드' }}</p>
+                        </a>
+                    </li>
+                    {% endif %}
+
+                    {% if not ml or ml.logout %}
+                    <li class="nav-item">
+                        <a href="/logout" class="nav-link">
+                            <i class="nav-icon bi bi-box-arrow-right"></i>
+                            <p>{{ ml.logout if ml and ml.logout else '로그아웃' }}</p>
+                        </a>
+                    </li>
+                    {% endif %}
+
+                </ul>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- ───────────── 콘텐츠 ───────────── -->
+    <main class="app-main">
+        <div class="app-content-header px-4 py-2" style="background:#fff; border-bottom:1px solid #eaeef5; min-height:40px;">
+            {% with messages = get_flashed_messages() %}
+              {% if messages %}{% for msg in messages %}
+                <div class="alert alert-success border-0 mb-0 py-2 px-0" style="font-size:.84rem; background:transparent; color:#198754;">
+                    <i class="bi bi-check-circle me-1"></i>{{ msg }}
+                </div>
+              {% endfor %}{% endif %}
+            {% endwith %}
+        </div>
+        <div class="app-content">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <!-- ───────────── 푸터 ───────────── -->
+    <footer class="app-footer" style="background:#fff; border-top:1px solid #eaeef5; padding:10px 0;">
+        <div class="text-center">
+            <small class="text-muted">Copyright &copy; TPK ASAHI KASEI 2026</small>
+        </div>
+    </footer>
+
+</div>
+
+<!-- Bootstrap 5 JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<!-- AdminLTE v4 JS -->
+<script src="{{ url_for('static', filename='adminlte/js/adminlte.min.js') }}"></script>
+
+{% block extra_js %}{% endblock %}
+
+</body>
+</html>

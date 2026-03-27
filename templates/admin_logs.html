@@ -1,0 +1,44 @@
+{% extends "base_layout.html" %}
+
+{% block title %}이력 조회 — TPK{% endblock %}
+
+{% block extra_css %}
+.page-heading { font-size:1.3rem; font-weight:900; color:#1a2e5a; margin-bottom:20px; }
+.empty-msg { text-align:center; padding:48px; color:#8892a4; font-size:.9rem; }
+.log-table { width:100%; border-collapse:collapse; background:#fff; border-radius:14px; overflow:hidden; box-shadow:0 1px 8px rgba(0,40,120,0.06); }
+.log-table thead th { background:#1a2e5a; color:#fff; padding:12px 14px; font-size:.78rem; font-weight:700; text-align:left; }
+.log-table tbody td { padding:10px 14px; border-bottom:1px solid #f0f2f5; font-size:.83rem; }
+.log-table tbody tr:last-child td { border-bottom:none; }
+.log-table tbody tr:hover td { background:#fafbff; }
+{% endblock %}
+
+{% block content %}
+<div class="page-heading">이력 조회</div>
+
+{% if records %}
+<div style="overflow-x:auto;">
+    <table class="log-table">
+        <thead>
+            <tr>
+                <th>날짜</th><th>라인</th><th>직</th>
+                <th>작성자</th><th>도공막 종목</th><th>저장일시</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in records %}
+            <tr>
+                <td>{{ r.check_date or '—' }}</td>
+                <td>TPK-{{ r.line or '—' }}</td>
+                <td>{{ r.shift or '—' }}직</td>
+                <td>{{ r.writer or '—' }}</td>
+                <td>{{ r.item_name or '—' }}</td>
+                <td>{{ r.saved_at or '—' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="empty-msg">저장된 이력이 없습니다.</div>
+{% endif %}
+{% endblock %}
